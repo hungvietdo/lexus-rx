@@ -14,6 +14,8 @@
   header{padding:28px 24px 8px;max-width:1240px;margin:auto}
   h1{margin:0 0 4px;font-size:26px}
   .sub{color:var(--mute)}
+  .upd{margin-top:6px;font-size:14px;color:var(--mute)}
+  .upd b{color:var(--ink)}
   .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 24px;max-width:1240px;margin:auto}
   .bar button,.bar select{font:inherit;min-height:44px;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
   .bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -53,7 +55,8 @@
 <body>
 <header>
   <h1>Lexus RX 350 Luxury / RX 350h — 2023 &amp; newer</h1>
-  <div class="sub">Used inventory at every Lexus dealer within ~60 miles of Johns Creek · <span id="upd"></span> · confirm prices with the dealer</div>
+  <div class="sub">Used inventory at every Lexus dealer within ~60 miles of Johns Creek · confirm prices with the dealer</div>
+  <div class="upd" id="upd"></div>
 </header>
 
 <div class="bar">
@@ -171,7 +174,12 @@ function render(){
 [...new Set(cars.map(dealerName))].sort().forEach(d=>{ const o=document.createElement("option"); o.value=d; o.textContent=`${d} (${cars.filter(c=>dealerName(c)===d).length})`; $("#dealer").append(o); });
 $("#showSold").onchange=e=>{showSold=e.target.checked; render();};
 $("#dealer").onchange=e=>{dealer=e.target.value; render();};
-if (window.DATA?.updated) $("#upd").textContent = "updated " + new Date(window.DATA.updated).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+if (window.DATA?.updated) {
+  const fmt = t => new Date(t).toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+  $("#upd").innerHTML = `Last updated <b>${fmt(window.DATA.updated)}</b>`
+    + (window.DATA.lastChange ? ` · last change ${fmt(window.DATA.lastChange)}` : "")
+    + ` · checks dealers daily at 7 AM, 12 PM and 6 PM`;
+}
 document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".bar button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); filter=b.dataset.f; render();
 });
