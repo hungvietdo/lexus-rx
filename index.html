@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexus RX shortlist</title>
+<meta name="claude:search" content="A shortlist of used Lexus RX 350 Luxury and RX 350h SUVs from three dealers, shown as photo cards with price, mileage, Carfax highlights and links to each listing. Filter by gas or hybrid or clean history and sort by price, miles or year. A car-shopping comparison page.">
+<style>
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  :root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#141416);--card:light-dark(#fff,#1e1e21);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#6b6b70,#a0a0a8);--line:light-dark(#e4e2dc,#33333a);--ok:#1f7a4d;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fdf3dc;--accent:#1d1d1f}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:28px 24px 8px;max-width:1240px;margin:auto}
+  h1{margin:0 0 4px;font-size:26px}
+  .sub{color:var(--mute)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 24px;max-width:1240px;margin:auto}
+  .bar button,.bar select{font:inherit;min-height:44px;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+  .bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px;padding:8px 24px 40px;max-width:1240px;margin:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card.sold img{filter:grayscale(1);opacity:.55}.card.sold .price b{text-decoration:line-through;color:var(--mute)}
+  .soldbadge{background:var(--bad);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px;align-self:flex-start}
+  .chk{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;cursor:pointer}.chk input{width:18px;height:18px}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;display:block}
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .title{font-weight:650;font-size:17px}
+  .dealer{color:var(--mute);font-size:13px}
+  .price{display:flex;justify-content:space-between;align-items:baseline}
+  .price b{font-size:22px}
+  .price span{color:var(--mute)}
+  .pr{grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;gap:6px 12px}.pr dd{text-align:right;font-variant-numeric:tabular-nums}.pr .tot{font-weight:650;color:var(--ink);border-top:1px solid var(--line);padding-top:6px}.pr .est{font-size:12px}
+  .breakdown{font-size:13px;color:var(--mute);line-height:1.5}.breakdown strong{color:var(--ink)}.breakdown span{font-size:12px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:3px 8px;border-radius:999px;background:light-dark(#efeee9,#2a2a30)}
+  .tag.ok{background:var(--okbg);color:var(--ok)}
+  .tag.bad{background:var(--badbg);color:var(--bad);font-weight:600}
+  .tag.warn{background:var(--warnbg);color:var(--warn)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13px}
+  dt{color:var(--mute)} dd{margin:0}
+  .note{font-size:13px;padding:8px 10px;border-radius:8px}
+  .note.bad{background:var(--badbg);color:var(--bad)}
+  .note.ok{background:var(--okbg);color:var(--ok)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .links a{font-size:13px;color:var(--ink)!important;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+  .links a:hover{background:#f0efea}
+  .vin{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute)}
+  footer{max-width:1240px;margin:auto;padding:0 24px 40px;color:var(--mute);font-size:13px}
+  @media print{.bar{display:none}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lexus RX 350 Luxury / RX 350h — 2023 &amp; newer</h1>
+  <div class="sub">Used inventory at every Lexus dealer within ~60 miles of Johns Creek · <span id="upd"></span> · confirm prices with the dealer</div>
+</header>
+
+<div class="bar">
+  <button data-f="all" class="on">All</button>
+  <button data-f="gas">RX 350 Luxury</button>
+  <button data-f="hybrid">RX 350h</button>
+  <button data-f="clean">Clean Carfax only</button>
+  <label class="chk"><input type="checkbox" id="showSold" checked> Show sold</label>
+  <select id="dealer" aria-label="Dealership"><option value="">All dealerships</option></select>
+  <select id="sort">
+    <option value="price">Sort: total price low → high</option>
+    <option value="miles">Sort: miles low → high</option>
+    <option value="year">Sort: year new → old</option>
+  </select>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  Dealers covered (all Lexus dealers within ~60 mi of Johns Creek): Hennessy Lexus of Gwinnett (Duluth, ~11 mi), Nalley Lexus Roswell (~11 mi), Lexus of Atlanta (Chamblee, ~15 mi), Nalley Lexus Smyrna (~30 mi), Butler Lexus of South Atlanta (Union City, ~45 mi). There are no Lexus dealers in Kennesaw, Gainesville or Athens. Nalley Smyrna's site also lists Nalley Roswell's cars; each car appears once.<br>
+  Original MSRP &amp; installed options: not published on these listings (window sticker didn't load). Ask each dealer to email the window sticker.<br>
+  Carfax: highlights captured for 8 cars. Three listings have no Carfax link — ask the dealer, using the VIN.
+  Big price = dealer total including dealer fees (Gwinnett &amp; Lexus of Atlanta $1,028; Nalley $1,098; Butler $941 incl. tag &amp; title). *Out-the-door is an estimate: Georgia TAVT is ~7% of the state's value for the car, plus ~$38 tag/title. Ask each dealer for a written out-the-door quote.
+</footer>
+
+<script src="data.enc.js"></script>
+<div id="lock" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg,Canvas);font:16px system-ui,sans-serif">
+  <form id="lockf" style="display:grid;gap:10px;width:min(320px,86vw);text-align:center">
+    <div style="font-size:20px;font-weight:600">Lexus RX shortlist</div>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus style="font:inherit;padding:10px;border-radius:8px;border:1px solid #8888">
+    <button style="font:inherit;padding:10px;border-radius:8px;border:0;background:#1f6feb;color:#fff;cursor:pointer">Open</button>
+    <div id="pwmsg" style="color:#d33;min-height:1.2em;font-size:14px"></div>
+  </form>
+</div>
+<script>
+(function(){
+  const u = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+  async function unlock(pw){
+    const E = window.ENC;
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:u(E.salt), iterations:E.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:u(E.iv)}, key, u(E.ct));
+    window.DATA = JSON.parse(new TextDecoder().decode(pt));
+    const s = document.createElement("script");
+    s.textContent = document.getElementById("app").textContent;
+    document.body.appendChild(s);
+    document.getElementById("lock").remove();
+  }
+  async function tryPw(pw, quiet){
+    try { await unlock(pw); localStorage.setItem("rxpw", pw); return true; }
+    catch(e){ if(!quiet) document.getElementById("pwmsg").textContent = "Wrong password"; localStorage.removeItem("rxpw"); return false; }
+  }
+  document.getElementById("lockf").addEventListener("submit", e => { e.preventDefault(); tryPw(document.getElementById("pw").value); });
+  const saved = localStorage.getItem("rxpw");
+  if (saved) tryPw(saved, true);
+})();
+</script>
+<script type="text/plain" id="app">
+const cars = (window.DATA && window.DATA.cars) || [];
+
+const $ = s => document.querySelector(s);
+const fmt = n => "$" + Math.round(n).toLocaleString();
+const feeLabel = c => c.dealer.startsWith("Nalley") ? "Dealer Service Charge + Title Service Fee" : c.dealer.startsWith("Hennessy") ? "Total Fees" : c.dealer.startsWith("Butler") ? "Doc $799 + e-file $99 + tag $23 + title $20" : "Dealer Fees";
+const otd = c => c.price + c.base*0.07 + (c.tagTitleIncluded ? 0 : 38);
+let filter = "all", sort = "price", dealer = "", showSold = true;
+const dealerName = c => c.dealer.split(" · ")[0];
+const lastDrop = c => { const h = c.history||[]; return h.length>1 && h[h.length-1].price < h[h.length-2].price ? h[h.length-2].price - h[h.length-1].price : 0; };
+const isNew = c => c.firstSeen && (Date.now() - new Date(c.firstSeen+"T12:00:00")) < 2*864e5 && c.firstSeen !== "2026-12-13";
+
+function card(c){
+  const tags = [];
+  tags.push(`<span class="tag">${c.type==="hybrid"?"Hybrid":"Gas"}</span>`);
+  if (c.cf?.status==="clean") tags.push(`<span class="tag ok">No accidents</span>`);
+  if (c.cf?.status==="accident") tags.push(`<span class="tag bad">${/^Minor damage/.test(c.cf.detail||"")?"Damage reported":"Accident reported"}</span>`);
+  if (!c.cf) tags.push(`<span class="tag warn">${c.carfaxUrl?"Carfax: open link":c.noCarfaxSummary?"Carfax on dealer listing":"No Carfax link on listing"}</span>`);
+  if (c.pick) tags.push(`<span class="tag ok">★ ${c.pick}</span>`);
+  if (isNew(c)) tags.push(`<span class="tag warn">New listing</span>`);
+  if (lastDrop(c)) tags.push(`<span class="tag ok">Price drop −${fmt(lastDrop(c))}</span>`);
+  const rows = c.cf ? [["Owners",c.cf.owners],["Use",c.cf.use],["Service",c.cf.service],["Last state",c.cf.state],["Warranty",c.cf.warranty],["Carfax value",c.cf.value],["Recalls",c.cf.recall]]
+      .filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("") : "";
+  return `<article class="card${c.soldDate?" sold":""}">
+    <img src="${c.photo||`photos/${c.id}.jpg`}" alt="${c.year} Lexus ${c.model}" loading="lazy">
+    <div class="body">
+      ${c.soldDate?`<div class="soldbadge">SOLD — no longer listed since ${new Date(c.soldDate+"T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})}</div>`:""}
+      <div><div class="title">${c.year} Lexus ${c.model}</div><div class="dealer">${c.dealer}</div></div>
+      <div class="price"><b>${fmt(c.price)}</b><span>${c.miles.toLocaleString()} mi</span></div>
+      <dl class="pr">
+        <dt>Retail Price</dt><dd>${fmt(c.base)}</dd>
+        <dt>${feeLabel(c)}</dt><dd>${fmt(c.fees)}</dd>
+        <dt class="tot">Price</dt><dd class="tot">${fmt(c.price)}</dd>
+        <dt class="est">Est. out-the-door*</dt><dd class="est">≈ ${fmt(otd(c))}</dd>
+      </dl>
+      <div class="tags">${tags.join("")}</div>
+      ${c.cf?.detail?`<div class="note ${c.cf.status==="accident"?"bad":"ok"}">${c.cf.detail}</div>`:""}
+      ${c.stockPhoto?`<div class="note" style="background:light-dark(#efeee9,#2a2a30)">Stock photo — dealer hasn't posted real photos yet.</div>`:""}
+      ${rows?`<dl>${rows}</dl>`:""}
+      <div class="vin">VIN ${c.vin}</div>
+      <div class="links">
+        <a href="${c.url}" target="_blank">Dealer listing ↗</a>
+        ${c.carfaxUrl?`<a href="${c.carfaxUrl}" target="_blank">Carfax ↗</a>`:""}
+      </div>
+    </div></article>`;
+}
+
+function render(){
+  let list = cars.filter(c => filter==="all" || (filter==="clean" ? c.cf?.status==="clean" : c.type===filter))
+                 .filter(c => !dealer || dealerName(c)===dealer)
+                 .filter(c => showSold || !c.soldDate);
+  list.sort((a,b)=> (!!a.soldDate - !!b.soldDate) || (sort==="price"?a.price-b.price : sort==="miles"?a.miles-b.miles : b.year-a.year || a.price-b.price));
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p>No cars match these filters.</p>`;
+  const avail = cars.filter(c=>!c.soldDate).length, sold = cars.length-avail;
+  document.querySelector('.bar button[data-f="all"]').textContent = sold ? `All (${avail} available, ${sold} sold)` : `All (${avail})`;
+}
+[...new Set(cars.map(dealerName))].sort().forEach(d=>{ const o=document.createElement("option"); o.value=d; o.textContent=`${d} (${cars.filter(c=>dealerName(c)===d).length})`; $("#dealer").append(o); });
+$("#showSold").onchange=e=>{showSold=e.target.checked; render();};
+$("#dealer").onchange=e=>{dealer=e.target.value; render();};
+if (window.DATA?.updated) $("#upd").textContent = "updated " + new Date(window.DATA.updated).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".bar button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); filter=b.dataset.f; render();
+});
+$("#sort").onchange=e=>{sort=e.target.value; render();};
+render();
+</script>
+</body>
+</html>
