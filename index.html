@@ -144,6 +144,7 @@ function card(c){
   const tags = [];
   tags.push(`<span class="tag">${c.type==="hybrid"?"Hybrid":"Gas"}</span>`);
   if (c.cf?.status==="clean") tags.push(`<span class="tag ok">No accidents</span>`);
+  if (c.pageGone && !c.soldDate) tags.unshift(`<span class="tag bad">Listing page removed — likely sold / pending</span>`);
   if (c.emissionsFlag) tags.push(`<span class="tag bad">Failed emissions ×2</span>`);
   if (c.cf?.status==="accident") tags.push(`<span class="tag bad">${/^Minor damage/.test(c.cf.detail||"")?"Damage reported":"Accident reported"}</span>`);
   if (!c.cf) tags.push(`<span class="tag warn">${c.carfaxUrl?"Carfax: open link":c.noCarfaxSummary?"Carfax on dealer listing":"No Carfax link on listing"}</span>`);
