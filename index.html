@@ -44,6 +44,16 @@
   .note.bad{background:var(--badbg);color:var(--bad)}
   .note.ok{background:var(--okbg);color:var(--ok)}
   .note.warn{background:var(--warnbg);color:var(--warn)}
+  .card.updated{box-shadow:0 0 0 2px var(--warn)}
+  .chg{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--warnbg);color:var(--warn);display:grid;gap:3px}
+  .chg b{font-weight:650}
+  .news{max-width:1240px;margin:8px auto 0;padding:0 24px}
+  .news details{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .news summary{cursor:pointer;font-weight:600}
+  .news ul{margin:8px 0 2px;padding-left:18px;font-size:14px;display:grid;gap:4px}
+  .news a{color:inherit}
+  .news .when{color:var(--mute);font-variant-numeric:tabular-nums}
+  .tag.new{background:var(--warn);color:var(--bg);font-weight:650}
   .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
   .links a{font-size:13px;color:var(--ink)!important;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
   .links a:hover{background:#f0efea}
@@ -58,6 +68,7 @@
   <div class="sub">Used inventory at every Lexus dealer within ~60 miles of Johns Creek · confirm prices with the dealer</div>
   <div class="upd" id="upd"></div>
 </header>
+<section class="news" id="news"></section>
 
 <div class="bar">
   <button data-f="all" class="on">All</button>
@@ -124,6 +135,9 @@ const otd = c => c.price + c.base*0.07 + (c.tagTitleIncluded ? 0 : 38);
 let filter = "all", sort = "price", dealer = "", showSold = true;
 const dealerName = c => c.dealer.split(" · ")[0];
 const lastDrop = c => { const h = c.history||[]; return h.length>1 && h[h.length-1].price < h[h.length-2].price ? h[h.length-2].price - h[h.length-1].price : 0; };
+const RECENT = 3*864e5, NEWS_DAYS = 7;
+const recentChanges = c => (c.changes||[]).filter(e => Date.now() - new Date(e.at) < RECENT);
+const when = t => new Date(t).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
 const isNew = c => c.firstSeen && (Date.now() - new Date(c.firstSeen+"T12:00:00")) < 2*864e5 && c.firstSeen !== "2026-12-13";
 
 function card(c){
@@ -134,12 +148,14 @@ function card(c){
   if (c.cf?.status==="accident") tags.push(`<span class="tag bad">${/^Minor damage/.test(c.cf.detail||"")?"Damage reported":"Accident reported"}</span>`);
   if (!c.cf) tags.push(`<span class="tag warn">${c.carfaxUrl?"Carfax: open link":c.noCarfaxSummary?"Carfax on dealer listing":"No Carfax link on listing"}</span>`);
   if (c.pick) tags.push(`<span class="tag ok">★ ${c.pick}</span>`);
-  if (isNew(c)) tags.push(`<span class="tag warn">New listing</span>`);
+  const rc = recentChanges(c);
+  if (rc.length) tags.unshift(`<span class="tag new">Updated ${new Date(rc[rc.length-1].at).toLocaleDateString([], {month:"short", day:"numeric"})}</span>`);
+  if (isNew(c) && !rc.some(e=>e.kind==="new")) tags.push(`<span class="tag warn">New listing</span>`);
   if (lastDrop(c)) tags.push(`<span class="tag ok">Price drop −${fmt(lastDrop(c))}</span>`);
   const rows = c.cf ? [["Owners",c.cf.owners],["Use",c.cf.use],["Service",c.cf.service],["Last state",c.cf.state],["Warranty",c.cf.warranty],["Carfax value",c.cf.value],["Recalls",c.cf.recall]]
       .filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("") : "";
-  return `<article class="card${c.soldDate?" sold":""}">
-    <img src="${c.photo||`photos/${c.id}.jpg`}" alt="${c.year} Lexus ${c.model}" loading="lazy">
+  return `<article class="card${c.soldDate?" sold":""}${rc.length?" updated":""}" id="car-${c.id}">
+    <img src="${c.photo||`photos/${c.id}.jpg`}${c.photoVer?`?v=${c.photoVer}`:""}" alt="${c.year} Lexus ${c.model}" loading="lazy">
     <div class="body">
       ${c.soldDate?`<div class="soldbadge">SOLD — no longer listed since ${new Date(c.soldDate+"T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})}</div>`:""}
       <div><div class="title">${c.year} Lexus ${c.model}</div><div class="dealer">${c.dealer}</div></div>
@@ -151,6 +167,7 @@ function card(c){
         <dt class="est">Est. out-the-door*</dt><dd class="est">≈ ${fmt(otd(c))}</dd>
       </dl>
       <div class="tags">${tags.join("")}</div>
+      ${rc.length?`<div class="chg">${rc.slice().reverse().map(e=>`<div><b>${when(e.at)}</b> — ${e.text}</div>`).join("")}</div>`:""}
       ${c.cf?.detail?`<div class="note ${c.cf.status==="accident"?"bad":c.emissionsFlag?"warn":"ok"}">${c.cf.detail}</div>`:""}
       ${c.stockPhoto?`<div class="note" style="background:light-dark(#efeee9,#2a2a30)">Stock photo — dealer hasn't posted real photos yet.</div>`:""}
       ${rows?`<dl>${rows}</dl>`:""}
@@ -161,6 +178,17 @@ function card(c){
       </div>
     </div></article>`;
 }
+
+function renderNews(){
+  const items = cars.flatMap(c => (c.changes||[]).map(e => ({...e, c})))
+    .filter(e => Date.now() - new Date(e.at) < NEWS_DAYS*864e5)
+    .sort((a,b) => new Date(b.at) - new Date(a.at));
+  $("#news").innerHTML = `<details ${items.length?"open":""}><summary>What's new in the last ${NEWS_DAYS} days (${items.length})</summary>`
+    + (items.length ? `<ul>${items.map(e => `<li><span class="when">${when(e.at)}</span> · <a href="#car-${e.c.id}">${e.c.year} ${e.c.model} — ${dealerName(e.c)}</a>: ${e.text}</li>`).join("")}</ul>`
+                    : `<p style="margin:8px 0 2px;font-size:14px;color:var(--mute)">No changes — same cars, same prices.</p>`)
+    + `</details>`;
+}
+renderNews();
 
 function render(){
   let list = cars.filter(c => filter==="all" || (filter==="clean" ? c.cf?.status==="clean" : c.type===filter))
