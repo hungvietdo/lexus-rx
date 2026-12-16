@@ -207,7 +207,8 @@ if (window.DATA?.updated) {
   const fmt = t => new Date(t).toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
   $("#upd").innerHTML = `Last updated <b>${fmt(window.DATA.updated)}</b>`
     + (window.DATA.lastChange ? ` · last change ${fmt(window.DATA.lastChange)}` : "")
-    + ` · checks dealers daily at 7 AM, 12 PM and 6 PM`;
+    + ` · checks dealers daily at 7 AM, 12 PM and 6 PM`
+    + (window.DATA.lastRun?.failed?.length ? `<br><span style="color:var(--warn)">Couldn't reach ${window.DATA.lastRun.failed.length===5?"any dealer":window.DATA.lastRun.failed.map(n=>n.split(" · ")[0]).join(", ")} on the last check (${fmt(window.DATA.lastRun.at)}) — those cars may be out of date.</span>` : "");
 }
 document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".bar button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); filter=b.dataset.f; render();
